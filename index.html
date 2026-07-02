@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot the Scam Quiz</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#eef2f5;
+text-align:center;
+padding:20px;
+}
+
+.quiz{
+max-width:700px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+.question{
+text-align:left;
+margin-bottom:25px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+background:#d62828;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#b71c1c;
+}
+
+#result{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="quiz">
+
+<h1>🚨 Spot the Scam!</h1>
+
+<div class="question">
+<p><b>1. "Congratulations! You won £500. Click this link now!"</b></p>
+
+<input type="radio" name="q1" value="0"> Safe<br>
+<input type="radio" name="q1" value="1"> Scam
+</div>
+
+<div class="question">
+<p><b>2. Your bank tells you to log in using its official app.</b></p>
+
+<input type="radio" name="q2" value="1"> Safe<br>
+<input type="radio" name="q2" value="0"> Scam
+</div>
+
+<div class="question">
+<p><b>3. Someone on Instagram asks for your password.</b></p>
+
+<input type="radio" name="q3" value="0"> Safe<br>
+<input type="radio" name="q3" value="1"> Scam
+</div>
+
+<div class="question">
+<p><b>4. A parcel text asks you to pay £1 using a strange website.</b></p>
+
+<input type="radio" name="q4" value="0"> Safe<br>
+<input type="radio" name="q4" value="1"> Scam
+</div>
+
+<div class="question">
+<p><b>5. A website has the correct address and HTTPS.</b></p>
+
+<input type="radio" name="q5" value="1"> Safe<br>
+<input type="radio" name="q5" value="0"> Scam
+</div>
+
+<button onclick="checkQuiz()">Submit</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function checkQuiz(){
+
+let score = 0;
+
+for(let i=1;i<=5;i++){
+
+let answer=document.querySelector('input[name="q'+i+'"]:checked');
+
+if(answer){
+score += Number(answer.value);
+}
+
+}
+
+let text="";
+
+if(score==5){
+text="🏆 Perfect! You got 5/5!";
+}
+else if(score>=3){
+text="👍 Good job! Score: "+score+"/5";
+}
+else{
+text="⚠️ Score: "+score+"/5. Learn more about spotting scams!";
+}
+
+document.getElementById("result").innerHTML=text;
+
+}
+</script>
+
+</body>
+</html>

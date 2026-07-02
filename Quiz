@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot the Scam Quiz</title>
+
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    text-align:center;
+    margin:0;
+}
+
+.container{
+    max-width:700px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h1{
+    color:#d62828;
+}
+
+.question{
+    text-align:left;
+    margin:25px 0;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    background:#0077cc;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+#result{
+    margin-top:25px;
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🚨 Spot the Scam Quiz 🚨</h1>
+
+<p>Can you tell the difference between a real message and a scam?</p>
+
+<form id="quiz">
+
+<div class="question">
+<h3>1. You receive an email saying you've won an iPhone. It asks for your bank details to claim the prize.</h3>
+
+<label><input type="radio" name="q1" value="safe"> Safe</label><br>
+<label><input type="radio" name="q1" value="scam"> Scam</label>
+</div>
+
+<div class="question">
+<h3>2. Your bank asks you to log in using its official app.</h3>
+
+<label><input type="radio" name="q2" value="safe"> Safe</label><br>
+<label><input type="radio" name="q2" value="scam"> Scam</label>
+</div>
+
+<div class="question">
+<h3>3. A stranger on Instagram promises to double your money if you send them £100.</h3>
+
+<label><input type="radio" name="q3" value="safe"> Safe</label><br>
+<label><input type="radio" name="q3" value="scam"> Scam</label>
+</div>
+
+<div class="question">
+<h3>4. You receive a text saying your parcel couldn't be delivered and asks you to click a strange link.</h3>
+
+<label><input type="radio" name="q4" value="safe"> Safe</label><br>
+<label><input type="radio" name="q4" value="scam"> Scam</label>
+</div>
+
+<div class="question">
+<h3>5. A website uses HTTPS, has lots of genuine reviews and the correct company URL.</h3>
+
+<label><input type="radio" name="q5" value="safe"> Safe</label><br>
+<label><input type="radio" name="q5" value="scam"> Scam</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Submit Quiz</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function checkQuiz(){
+
+let score=0;
+
+if(document.querySelector('input[name="q1"]:checked')?.value=="scam") score++;
+if(document.querySelector('input[name="q2"]:checked')?.value=="safe") score++;
+if(document.querySelector('input[name="q3"]:checked')?.value=="scam") score++;
+if(document.querySelector('input[name="q4"]:checked')?.value=="scam") score++;
+if(document.querySelector('input[name="q5"]:checked')?.value=="safe") score++;
+
+let message="";
+
+if(score==5){
+message="🏆 Excellent! You spotted every scam!";
+}
+else if(score>=3){
+message="👍 Good job! You know the basics, but always stay alert.";
+}
+else{
+message="⚠️ Be careful! Learn to check links, usernames and never share personal information.";
+}
+
+document.getElementById("result").innerHTML=
+"Your score: <b>"+score+"/5</b><br><br>"+message;
+
+}
+
+</script>
+
+</body>
+</html>
